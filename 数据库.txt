@@ -1,0 +1,47 @@
+DROP DATABASE IF  EXISTS stuDB;
+CREATE DATABASE IF NOT EXISTS stuDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE stuDB;
+CREATE TABLE student (
+                          sid      VARCHAR(20)  NOT NULL COMMENT '学号',
+                          sname    VARCHAR(50)  NOT NULL COMMENT '姓名',
+                          spwd     VARCHAR(100) NOT NULL COMMENT '密码',
+                          sgender  VARCHAR(10)  COMMENT '性别',
+                          sclass   VARCHAR(50)  COMMENT '班级',
+                          scollege VARCHAR(100) COMMENT '学院',
+                          PRIMARY KEY (sid)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='学生信息表';
+INSERT INTO student (sid, sname, spwd, sgender, sclass, scollege) VALUES
+                                                                       ('2025001', '张三', '123456', '男', '计机25-1', '信智学院'),
+                                                                       ('2025002', '李四', '123456', '女', '计机25-2', '信智学院'),
+                                                                       ('2025003', '王五', '123456', '男', '物网25-1', '信智学院'),
+                                                                       ('2025004', '赵六', '123456', '女', '信安25-1', '信智学院');
+CREATE TABLE score (
+                       id      INT AUTO_INCREMENT NOT NULL COMMENT '主键',
+                       sid     VARCHAR(20) NOT NULL COMMENT '学号',
+                       course  VARCHAR(50) NOT NULL COMMENT '课程名称',
+                       score   DECIMAL(5,2) COMMENT '成绩',
+                       PRIMARY KEY (id),
+                       KEY idx_sid (sid),
+                       CONSTRAINT fk_score_sid FOREIGN KEY (sid) REFERENCES student(sid)
+                           ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='学生成绩表';
+INSERT INTO score (sid, course, score) VALUES
+                                           ('2025001', 'Java程序设计', 88.50),
+                                           ('2025001', '高等数学',     76.00),
+                                           ('2025001', '数据结构',     92.00),
+                                           ('2025002', 'Java程序设计', 95.00),
+                                           ('2025002', '高等数学',     83.50),
+                                           ('2025002', '大学英语',     89.00),
+                                           ('2025003', '高等数学',     67.00),
+                                           ('2025003', '大学英语',     71.50),
+                                           ('2025004', '数据结构',     90.00),
+                                           ('2025004', '大学英语',     85.00);
+CREATE TABLE admin (
+    id       INT AUTO_INCREMENT NOT NULL COMMENT '主键',
+    username VARCHAR(50)  NOT NULL COMMENT '用户名',
+    password VARCHAR(100) NOT NULL COMMENT '密码',
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_username (username)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='管理员表';
+
+INSERT INTO admin (username, password) VALUES ('admin', '123456'),('admin2','111');
